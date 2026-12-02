@@ -1,204 +1,207 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101311">
-<meta name="description" content="김지원의 백엔드·인프라 포트폴리오. 서비스의 업무 규칙부터 배포와 검증까지.">
-<title>Backend · Infrastructure | 김지원</title>
-<link rel="stylesheet" href="style.css?v=4">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f6">
+  <meta name="description" content="김지원의 개발 포트폴리오. 실제 서비스 화면과 함께 AI 에이전트, 커머스 백엔드, AWS 인프라에서 맡은 일과 검증 기록을 소개합니다.">
+  <title>김지원 | 개발 포트폴리오</title>
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
-<header>
-<a class="brand" href="index.html">김지원</a>
-<nav aria-label="주요 메뉴">
-<a href="index.html#about">소개</a>
-<a href="index.html#projects">작업</a>
-<a href="index.html#contact">연락 ↗</a>
-</nav>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="김지원 포트폴리오 홈">jiwon<span>.</span></a>
+  <nav aria-label="주요 메뉴">
+    <a href="index.html#about">소개</a>
+    <a href="index.html#projects">프로젝트</a>
+    <a href="index.html#skills">기술</a>
+    <a href="index.html#contact">연락</a>
+  </nav>
 </header>
 <main id="main">
-<section class="hero">
-<div class="eyebrow">Backend Developer</div>
-<h1>안녕하세요, 김지원입니다.</h1>
-<div class="hero-bottom">
-<p>Java와 Spring Boot를 중심으로 백엔드를 개발합니다.<br>업무 규칙과 데이터 일관성을 구현하고, 배포와 AI 서비스 연동을 경험했습니다.</p>
-<a class="round-link" href="#projects">프로젝트 보기 ↓</a>
-</div>
-<div class="hero-line">
-<span>JAVA / SPRING BOOT</span>
-<span>AWS / INFRASTRUCTURE</span>
-<span>AI INTEGRATION</span>
-</div>
-</section>
-<section id="about" class="about">
-<div>
-<span class="eyebrow">About</span>
-<h2>소개</h2>
-<img class="portrait" src="profile.jpg.png" alt="김지원 프로필 사진" width="140" height="170" loading="lazy">
-</div>
-<div>
-<p class="about-intro">Java/Spring Boot를 중심으로<br>서비스가 동작하는 전체 흐름을 다룹니다.</p>
-<p>인증·권한, 승인과 상태 전이, 데이터 모델링을 구현해왔습니다. 배포 환경에서 생긴 문제는 애플리케이션 코드뿐 아니라 프록시·네트워크·서버 구성까지 따라가며 살핍니다.</p>
-<p>최근에는 AI 서비스 연동과 개발 도구로 작업 범위를 넓히고 있습니다. 구현한 기능과 검증한 범위를 구분하고, 선택의 이유를 문서와 코드로 남깁니다.</p>
-<dl class="skills">
-<div>
-<dt>BACKEND</dt>
-<dd>Java · Spring Boot · Spring Security · JPA · JDBC</dd>
-</div>
-<div>
-<dt>DATA</dt>
-<dd>PostgreSQL · MySQL · Redis · Flyway</dd>
-</div>
-<div>
-<dt>INFRA</dt>
-<dd>AWS · Docker · Nginx · Jenkins · GitHub Actions</dd>
-</div>
-<div>
-<dt>AI / TOOLS</dt>
-<dd>Python · FastAPI · PyTorch · LangChain</dd>
-</div>
-</dl>
-<div class="education">
-<span class="eyebrow">EDUCATION</span>
-<p><strong>SKALA · SK AX</strong><br>데이터 분석 · 생성형 AI · RAG · 팀 프로젝트<br><small>2026.07 — 2026.12 · 교육 중 / 수료 예정</small></p>
-<p>
-<strong>전남대학교</strong>
-<br>영어영문학과 · 소프트웨어공학과 부전공<br>
-<small>2018.03 — 2025.08 · GPA 3.86 / 4.5</small>
-</p>
-<p>
-<strong>삼성청년SW·AI아카데미 (SSAFY)</strong>
-<br>
-<small>2025.07 — 2026.06</small>
-</p>
-</div>
-</div>
-</section>
-<section id="projects">
-<div class="section-heading">
-<div>
-<span class="eyebrow">Projects</span>
-<h2>대표 프로젝트</h2>
-</div>
-<p>주요 구현과 설계·검증 기록을 정리했습니다.</p>
-</div>
-<article class="featured">
-<div class="project-copy">
-<span class="eyebrow">BACKEND · EVENT-DRIVEN</span>
-<h3>SKALA Shop</h3>
-<h4>주문·결제와 검색·알림 서비스</h4>
-<p>주문·재고·포인트는 하나의 트랜잭션으로 묶고, 검색과 알림은 이벤트로 분리한 커머스 서비스입니다.</p>
-<div class="tags">Java 21 / Spring Boot / PostgreSQL / Kafka</div>
-<small class="status">공개 저장소 · Fake PG 결제</small>
-<a class="text-link" href="projects/shop.html">설계와 구현 자세히 보기 <span>↗</span>
-</a>
-</div>
-</article>
-<article class="featured">
-<div class="project-copy">
-<span class="eyebrow">INFRASTRUCTURE · AWS</span>
-<h3>ALZ’s well</h3>
-<h4>AWS 인프라 설계와 배포·운영</h4>
-<p>금융생활 변화 확인 서비스의 AWS 인프라 설계·구축·배포·운영을 담당했습니다.</p>
-<div class="tags">AWS / CloudFormation / Docker / GitHub Actions</div>
-<small class="status">합성 데이터 staging · 시연 배포 종료</small>
-<a class="text-link" href="projects/alzs.html">설계와 구현 자세히 보기 <span>↗</span>
-</a>
-</div>
-</article>
-<article class="featured">
-<div class="project-copy">
-<span class="eyebrow">DEVELOPER TOOLS · QUALITY</span>
-<h3>RepoInvariant</h3>
-<h4>저장소 설정·명세·테스트 일관성 검사 도구</h4>
-<p>환경변수·Java 버전·요구사항과 테스트 사이의 불일치를 검사하는 CLI와 GitHub Action입니다.</p>
-<div class="tags">Python / CLI / GitHub Actions / SARIF</div>
-<small class="status">Public alpha · v0.5.1</small>
-<a class="text-link" href="projects/repoinvariant.html">설계와 구현 자세히 보기 <span>↗</span>
-</a>
-</div>
-</article>
-</section>
-<section class="more">
-<div class="section-heading">
-<div>
-<span class="eyebrow">More Projects</span>
-<h2>다른 프로젝트</h2>
-</div>
-</div>
-<div class="other-grid">
-<article class="other">
-<span class="eyebrow">AI GAME · FASTAPI · LANGGRAPH</span>
-<h3>
-<a href="https://github.com/xixvivji/deduction-game">밤의 증언<span>↗</span>
-</a>
-</h3>
-<p>참가자별 기억과 관측을 분리하고, AI 행동의 근거 검증·재검색과 실시간 상태 동기화를 연결했습니다.</p>
-<small>실제 모델 게임 검증 기록 · 공개 배포 없음</small>
-</article>
-<article class="other">
-<span class="eyebrow">BUSINESS SYSTEM · SPRING BOOT</span>
-<h3>
-<a href="https://github.com/xixvivji/WeCall">WeCall<span>↗</span>
-</a>
-</h3>
-<p>회수 조건 승인부터 재판정·증빙·사건 종료까지 추적합니다. 로컬 AI 조건 추출과 PDF 원문 이력을 연결했습니다.</p>
-<small>개발 MVP · 운영 배포 보류</small>
-</article>
-<article class="other">
-<span class="eyebrow">TEAM PROJECT · BACKEND · INFRA</span>
-<h3>
-<a href="https://github.com/xixvivji/mung-shall">MUNG!<span>↗</span>
-</a>
-</h3>
-<p>추천·매칭 파이프라인과 배포 안정화를 담당했습니다. OpenVidu 연결 문제를 진단하고 앱·미디어 서버를 분리했습니다.</p>
-<small>담당: 추천·매칭 / 인프라</small>
-</article>
-<article class="other">
-<span class="eyebrow">SIDE PROJECT · LANGCHAIN</span>
-<h3>
-<a href="https://github.com/xixvivji/say-mine">say.mine<span>↗</span>
-</a>
-</h3>
-<p>내 경험으로 영어 말하기 카드를 만들고, 대본을 단계적으로 가리며 복습하는 로컬 학습 도우미입니다.</p>
-<small>개인 사이드 프로젝트 · 로컬 실행</small>
-</article>
-<article class="other">
-<span class="eyebrow">TEAM PROJECT · BACKEND</span>
-<h3>
-<a href="https://github.com/xixvivji/z-invest">Z멋대로<span>↗</span>
-</a>
-</h3>
-<p>KIS 연동·시세 스케줄링, 주식 매수·매도, DB와 FCM 알림을 담당한 숏폼 투자 플랫폼입니다.</p>
-<small>담당: KIS 연동 / 거래 / 알림</small>
-</article>
-<article class="other">
-<span class="eyebrow">TEAM PROJECT · AI</span>
-<h3>
-<a href="https://github.com/xixvivji/C102_LUMEN_PROJECT">LUMEN / SmartCane<span>↗</span>
-</a>
-</h3>
-<p>보행 안전 지원 프로젝트에서 실환경 데이터 촬영·선별과 성능 검증을 맡았습니다. 촬영 시점의 차이를 찾아 데이터 선정 기준을 개선했습니다.</p>
-<small>담당: 데이터 선정·성능 검증 / 인프라</small>
-</article>
-</div>
-</section>
-<section id="contact" class="contact">
-<span class="eyebrow">Contact</span>
-<h2>연락처</h2>
-<a class="email" href="mailto:kjw3568@naver.com">kjw3568@naver.com ↗</a>
-<div class="contact-links">
-<a href="https://github.com/xixvivji">GitHub ↗</a>
-<a href="https://solved.ac/profile/kjw96041938">Baekjoon ↗</a>
-</div>
-</section>
+  <section class="hero" aria-labelledby="intro">
+    <div class="hero-copy">
+      <p class="byline" lang="en">Jiwon Kim <span>/</span> Software Developer</p>
+      <h1 id="intro">안녕하세요,<br>개발자 <strong>김지원</strong>입니다.</h1>
+      <p class="intro-text">Spring Boot로 주문과 재고를 처리하고, LangGraph로 AI의 판단 근거를 검증합니다. 금융 서비스에서는 AWS 인프라 구축과 배포를 맡았습니다.</p>
+      <div class="actions"><a class="primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a><a class="secondary" href="https://github.com/xixvivji">GitHub ↗</a></div>
+    </div>
+    <div class="showcase" aria-label="대표 프로젝트 화면">
+      <div class="showcase-bar"><span>서비스 미리보기</span>
+        <div class="switcher" role="group" aria-label="미리 볼 프로젝트" hidden>
+            <button type="button" aria-controls="preview-night" aria-pressed="true" aria-label="AI 프로젝트 밤의 증언 화면">AI</button>
+            <button type="button" aria-controls="preview-shop" aria-pressed="false" aria-label="백엔드 프로젝트 SKALA Shop 화면">백엔드</button>
+            <button type="button" aria-controls="preview-alzs" aria-pressed="false" aria-label="인프라 프로젝트 ALZ’s well 화면">인프라</button>
+        </div>
+      </div>
+          <figure class="slide night" id="preview-night">
+            <a href="projects/night.html" aria-label="밤의 증언 프로젝트 상세 보기" class="screen-link">
+              <img src="screens/deduction-game.webp" width="1440" height="900" alt="밤의 증언 게임 로비. 마을 그림 옆에서 방을 만들거나 참가할 수 있다." fetchpriority="high">
+            </a>
+            <figcaption><span><strong>밤의 증언</strong> 게임 로비</span><a href="projects/night.html" aria-label="밤의 증언 구현 기록 보기">구현 기록 →</a></figcaption>
+          </figure>
+          <figure class="slide shop" id="preview-shop" hidden>
+            <a href="projects/shop.html" aria-label="SKALA Shop 프로젝트 상세 보기" class="screen-link">
+              <img src="screens/SKALA-shop-api.webp" width="1440" height="900" alt="SKALA Market의 상품 탐색과 시즌 컬렉션을 보여 주는 쇼핑 홈" loading="lazy">
+            </a>
+            <figcaption><span><strong>SKALA Shop</strong> 쇼핑 홈 · 테스트 상품 데이터</span><a href="projects/shop.html" aria-label="SKALA Shop 구현 기록 보기">구현 기록 →</a></figcaption>
+          </figure>
+          <figure class="slide alzs" id="preview-alzs" hidden>
+            <a href="projects/alzs.html" aria-label="ALZ’s well 프로젝트 상세 보기" class="screen-link">
+              <img src="screens/alzs-well.webp" width="1296" height="1350" alt="ALZ’s well의 금융생활 홈. 간편 조회와 도움말, 이용 안내가 보인다." loading="lazy">
+            </a>
+            <figcaption><span><strong>ALZ’s well</strong> 금융생활 홈 · 시연 환경</span><a href="projects/alzs.html" aria-label="ALZ’s well 구현 기록 보기">구현 기록 →</a></figcaption>
+          </figure>
+    </div>
+  </section>
+
+  <section class="profile-section" id="about" aria-labelledby="about-heading">
+    <div class="profile-copy">
+      <img class="portrait" src="profile.jpg.png" alt="김지원 프로필 사진" width="65" height="78" loading="lazy">
+      <div><h2 id="about-heading">문제를 푸는 방식</h2>
+      <p>기능이 예상과 다르게 동작하면 주문 기록, AI가 인용한 근거, 서버 로그를 따라가며 원인을 찾습니다. 해결 과정은 코드와 테스트로 남깁니다.</p></div>
+    </div>
+    <div class="education"><h2>교육</h2>
+      <ul>
+        <li><strong>SK AX · SKALA</strong><span>데이터 분석 · 생성형 AI · RAG</span><small>2026.07–2026.12 · 수료 예정</small></li>
+        <li><strong>삼성청년SW·AI아카데미 (SSAFY)</strong><small>2025.07–2026.06</small></li>
+        <li><strong>전남대학교</strong><span>영어영문학과 · 소프트웨어공학 부전공 · 3.86/4.5</span><small>2018.03–2025.08</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="section-title"><h2>대표 프로젝트</h2></div>
+    <div class="case-grid">
+      <article class="case night">
+        <a class="case-image" href="projects/night.html" aria-label="밤의 증언 상세 보기">
+          <img src="screens/deduction-game.webp" width="1440" height="900" alt="밤의 증언 게임 로비. 마을 그림 옆에서 방을 만들거나 참가할 수 있다." loading="lazy">
+        </a>
+        <div class="case-body">
+          <p class="category">AI 에이전트</p>
+          <h3><a href="projects/night.html">밤의 증언 <span aria-hidden="true">↗</span></a></h3>
+          <p>AI마다 자기 역할로 알 수 있는 기억만 읽도록 설계했습니다. 모델이 고른 근거를 검증하고, 부족하면 다시 검색하도록 구현했습니다.</p>
+          <p class="result">7인 게임 한 판에서 AI 판단 72건 추적</p>
+          <p class="stack">Python · FastAPI · LangGraph</p>
+        </div>
+      </article>
+      <article class="case shop">
+        <a class="case-image" href="projects/shop.html" aria-label="SKALA Shop 상세 보기">
+          <img src="screens/SKALA-shop-api.webp" width="1440" height="900" alt="SKALA Market의 상품 탐색과 시즌 컬렉션을 보여 주는 쇼핑 홈" loading="lazy">
+        </a>
+        <div class="case-body">
+          <p class="category">커머스 백엔드</p>
+          <h3><a href="projects/shop.html">SKALA Shop <span aria-hidden="true">↗</span></a></h3>
+          <p>같은 상품에 주문이 몰려도 재고와 포인트가 함께 반영되도록 거래를 설계했습니다. 검색과 알림은 Kafka 이벤트로 분리했습니다.</p>
+          <p class="result">재고 5개에 고객 20명이 주문하는 통합 테스트</p>
+          <p class="stack">Java · Spring Boot · PostgreSQL</p>
+        </div>
+      </article>
+      <article class="case alzs">
+        <a class="case-image" href="projects/alzs.html" aria-label="ALZ’s well 상세 보기">
+          <img src="screens/alzs-well.webp" width="1296" height="1350" alt="ALZ’s well의 금융생활 홈. 간편 조회와 도움말, 이용 안내가 보인다." loading="lazy">
+        </a>
+        <div class="case-body">
+          <p class="category">AWS 인프라</p>
+          <h3><a href="projects/alzs.html">ALZ’s well <span aria-hidden="true">↗</span></a></h3>
+          <p>금융 서비스의 업무 서버와 AI 서버를 사설망에 배치했습니다. 인프라를 코드로 관리하고 운영자가 SSM으로 접속하는 경로를 구성했습니다.</p>
+          <p class="result">합성 거래 216,000건을 적재한 시연 환경 검증</p>
+          <p class="stack">AWS · CloudFormation · Docker</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section archive" id="archive">
+    <div class="section-title"><h2>다른 프로젝트</h2></div>
+    <ul class="project-list">
+      <li class="project-row">
+        <a class="thumb" href="screens/ARGUS.webp" aria-label="ARGUS 화면 크게 보기"><img src="screens/ARGUS.webp" width="1350" height="843" alt="금융상품 판매 문서 검토 서비스 홈" loading="lazy"></a>
+        <div class="row-title"><span>개발 PM · API 설계</span><a href="https://github.com/xixvivji/ARGUS">ARGUS <span aria-hidden="true">↗</span></a></div>
+        <p>FastAPI 분석 요청·응답을 설계하고 Mock 응답에 계약 테스트를 붙였습니다.</p>
+      </li>
+      <li class="project-row">
+        <span class="tool-mark" aria-hidden="true">&gt;_</span>
+        <div class="row-title"><span>개발 도구 · CI</span><a href="projects/repoinvariant.html">RepoInvariant <span aria-hidden="true">↗</span></a></div>
+        <p>환경변수와 런타임 버전, 요구사항과 테스트 사이의 불일치를 검사하는 CLI를 개발했습니다.</p>
+      </li>
+      <li class="project-row">
+        <a class="thumb" href="screens/mung-shall.webp" aria-label="MUNG! 화면 크게 보기"><img src="screens/mung-shall.webp" width="1440" height="900" alt="보호견 입양 서비스 홈" loading="lazy"></a>
+        <div class="row-title"><span>추천 · 인프라</span><a href="https://github.com/xixvivji/mung-shall">MUNG! <span aria-hidden="true">↗</span></a></div>
+        <p>보호견 추천에 코사인 유사도와 Redis를 적용하고 앱과 미디어 서버를 분리했습니다.</p>
+      </li>
+      <li class="project-row">
+        <a class="thumb" href="screens/WeCall.webp" aria-label="WeCall 화면 크게 보기"><img src="screens/WeCall.webp" width="1440" height="900" alt="회수 업무를 둘러보는 샘플 체험 화면" loading="lazy"></a>
+        <div class="row-title"><span>백엔드 · 문서 처리</span><a href="https://github.com/xixvivji/WeCall">WeCall <span aria-hidden="true">↗</span></a></div>
+        <p>PDF 원본과 수정 이력을 보관하고, 문서가 바뀌면 회수 조건을 재검토하도록 연결했습니다.</p>
+      </li>
+      <li class="project-row">
+        <a class="thumb" href="screens/say-mine.webp" aria-label="say.mine 화면 크게 보기"><img src="screens/say-mine.webp" width="1440" height="900" alt="개인 경험을 입력하는 영어 학습 화면" loading="lazy"></a>
+        <div class="row-title"><span>AI · 언어 학습</span><a href="https://github.com/xixvivji/say-mine">say.mine <span aria-hidden="true">↗</span></a></div>
+        <p>같은 경험을 세 수준의 영어 답변으로 만드는 기능을 LangChain과 로컬 Ollama로 구현했습니다.</p>
+      </li>
+      <li class="project-row">
+        <a class="thumb" href="screens/z-invest.webp" aria-label="Z멋대로 화면 크게 보기"><img src="screens/z-invest.webp" width="1350" height="723" alt="숏폼 투자 서비스 메인 화면" loading="lazy"></a>
+        <div class="row-title"><span>백엔드 · 금융</span><a href="https://github.com/xixvivji/z-invest">Z멋대로 <span aria-hidden="true">↗</span></a></div>
+        <p>한국투자증권 API를 연동해 시세를 수집하고 매수·매도와 알림 기능을 구현했습니다.</p>
+      </li>
+    </ul>
+    <details class="more-projects">
+      <summary><span class="closed-label">프로젝트 6개 더 보기</span><span class="open-label">추가 프로젝트 접기</span></summary>
+      <ul class="project-list">
+      <li class="project-row">
+        <a class="thumb" href="screens/C102_LUMEN_PROJECT.webp" aria-label="LUMEN / SmartCane 화면 크게 보기"><img src="screens/C102_LUMEN_PROJECT.webp" width="639" height="1350" alt="Android 앱의 기본 보행 화면" loading="lazy"></a>
+        <div class="row-title"><span>AI · 성능 검증</span><a href="https://github.com/xixvivji/C102_LUMEN_PROJECT">LUMEN / SmartCane <span aria-hidden="true">↗</span></a></div>
+        <p>실제 보행 영상을 촬영해 보도·차도 인식 결과를 비교하고 학습 영상 선별 기준을 조정했습니다.</p>
+      </li>
+      <li class="project-row">
+        <a class="thumb" href="screens/bapai.webp" aria-label="냠냠코치 화면 크게 보기"><img src="screens/bapai.webp" width="1440" height="900" alt="예시 식단 데이터를 넣은 식단 홈" loading="lazy"></a>
+        <div class="row-title"><span>웹 서비스 · 팀 개발</span><a href="https://github.com/xixvivji/bapai">냠냠코치 <span aria-hidden="true">↗</span></a></div>
+        <p>팀원과 Spring Boot·Vue 개발을 함께 맡아 인증, 식단 기록, 그룹 기능을 연결했습니다.</p>
+      </li>
+      <li class="project-row">
+        <span class="tool-mark" aria-hidden="true">∿</span>
+        <div class="row-title"><span>인프라 · 모니터링</span><a href="https://github.com/xixvivji/NanoGuard">NanoGuard <span aria-hidden="true">↗</span></a></div>
+        <p>서비스와 DB를 Docker Compose로 구성하고 Actuator 메트릭을 Prometheus로 수집했습니다.</p>
+      </li>
+      <li class="project-row">
+        <a class="thumb" href="screens/skala-vue.webp" aria-label="CITYVERSE 화면 크게 보기"><img src="screens/skala-vue.webp" width="1440" height="900" alt="도시를 탐색하는 시작 화면" loading="lazy"></a>
+        <div class="row-title"><span>프론트엔드 · Vue</span><a href="https://github.com/xixvivji/skala-vue">CITYVERSE <span aria-hidden="true">↗</span></a></div>
+        <p>도시 검색과 날씨 조회를 구현하고 추천 도시를 3D 지구본에 연결했습니다.</p>
+      </li>
+      <li class="project-row">
+        <a class="thumb" href="screens/SKALA-FRONT.webp" aria-label="여행의 발견 화면 크게 보기"><img src="screens/SKALA-FRONT.webp" width="1350" height="930" alt="국내 여행지 탐색 메인 화면" loading="lazy"></a>
+        <div class="row-title"><span>프론트엔드 · JavaScript</span><a href="https://github.com/xixvivji/SKALA-FRONT">여행의 발견 <span aria-hidden="true">↗</span></a></div>
+        <p>여행지 탐색과 날짜별 일정을 구현하고 사용자별 준비물과 계획을 브라우저에 저장했습니다.</p>
+      </li>
+      <li class="project-row">
+        <a class="thumb" href="screens/trip.webp" aria-label="전국 여행 플래너 화면 크게 보기"><img src="screens/trip.webp" width="1350" height="544" alt="EnjoyTrip 여행 플래너 첫 화면" loading="lazy"></a>
+        <div class="row-title"><span>웹 백엔드 · Servlet</span><a href="https://github.com/xixvivji/trip">전국 여행 플래너 <span aria-hidden="true">↗</span></a></div>
+        <p>관광지 검색과 여행 일정 요청을 처리하는 Servlet·JSP, 서비스, DAO 구조를 정리했습니다.</p>
+      </li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="section tech" id="skills">
+    <div class="section-title"><h2>기술 스킬</h2></div>
+    <dl>
+      <div><dt>백엔드</dt><dd>Java · Spring Boot · Spring Security · JPA · JDBC</dd></div>
+      <div><dt>데이터</dt><dd>PostgreSQL · MySQL · Redis · Flyway · Kafka</dd></div>
+      <div><dt>AI</dt><dd>Python · FastAPI · LangGraph · LangChain · PyTorch</dd></div>
+      <div><dt>인프라</dt><dd>AWS · CloudFormation · Docker · Nginx · Jenkins · GitHub Actions</dd></div>
+    </dl>
+  </section>
+  <section class="contact" id="contact">
+    <div><h2>연락처</h2><a class="mail" href="mailto:kjw3568@naver.com">kjw3568@naver.com ↗</a></div>
+    <div class="contact-links"><a href="https://github.com/xixvivji">GitHub ↗</a><a href="https://solved.ac/profile/kjw96041938">Baekjoon ↗</a></div>
+  </section>
 </main>
-<footer>
-<span>© 2026 Jiwon Kim</span>
-<span>Backend · Infrastructure · AI Integration</span>
-<a href="#">맨 위로 ↑</a>
+<footer class="site-footer">
+  <span>© 2026 Jiwon Kim</span>
+  <a href="#main">맨 위로 ↑</a>
 </footer>
+<script src="preview.js" defer></script>
 </body>
 </html>

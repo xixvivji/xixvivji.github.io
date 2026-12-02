@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f6">
+  <meta name="description" content="역할별 기억 검색과 AI 판단 검증을 구현한 소셜 추리 게임. 7인 게임 검증 기록을 소개합니다.">
+  <title>밤의 증언 | 김지원</title>
+  <link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="김지원 포트폴리오 홈">jiwon<span>.</span></a>
+  <nav aria-label="주요 메뉴">
+    <a href="../index.html#about">소개</a>
+    <a href="../index.html#projects">프로젝트</a>
+    <a href="../index.html#skills">기술</a>
+    <a href="../index.html#contact">연락</a>
+  </nav>
+</header>
+<main id="main" class="detail">
+  <a class="back" href="../index.html#projects">← 모든 프로젝트</a>
+  <span class="eyebrow">AI · LangGraph</span>
+  <h1>밤의 증언</h1>
+  <p class="detail-lead">사람과 AI가 같은 방에서 단서를 모으고 토론하는 소셜 추리 게임입니다. AI 참가자가 자기 역할로 알 수 있는 정보만으로 판단하도록 구현했습니다.</p>
+  <p class="tags">Python / FastAPI / LangGraph / WebSocket</p>
+  <p class="status">로컬 웹 게임 · 실제 모델 검증</p>
+  <figure class="case-figure night">
+  <a href="../screens/deduction-game.webp" aria-label="밤의 증언 서비스 화면 원본 보기"><img src="../screens/deduction-game.webp" width="1440" height="900" alt="밤의 증언 게임 로비. 마을 그림 옆에서 방을 만들거나 참가할 수 있다." fetchpriority="high"></a>
+  <figcaption><span>밤의 증언 · 게임 로비</span><a href="../screens/deduction-game.webp">원본 보기 ↗</a></figcaption>
+</figure>
+  <section class="detail-section">
+    <h2>참가자마다 기억을 나눴습니다</h2>
+    <p>같은 밤을 보내도 참가자마다 관찰한 일이 다릅니다. AI가 판단할 때는 그 참가자에게 공개된 기록 안에서만 기억을 검색하도록 범위를 정했습니다.</p>
+  </section>
+  <section class="detail-section">
+    <h2>발언이 어떤 기록에 근거하는지 추적했습니다</h2>
+    <p>LangGraph에서 기억 검색, 모델 호출, 판단 검증을 연결했습니다. 모델이 인용한 기록을 실제로 조회할 수 있는지 대조하고 근거가 부족하면 다시 검색하도록 했습니다.</p>
+  </section>
+  <section class="detail-section">
+    <h2>7인 게임 한 판을 끝까지 검증했습니다</h2>
+    <p>2026년 10월 21일, 자동 입력 참가자 1명과 AI 6명으로 밤·토론 모드를 실행했습니다. 4일 차에 게임이 종료될 때까지 AI 판단 72건과 근거 재검색 1회를 추적했습니다.</p>
+    <p>실행 중 같은 표현을 반복하거나 탈락자를 투표 대상으로 언급하는 사례도 확인했습니다. 이 사례와 다음 개선 항목을 검증 보고서에 남겼습니다.</p>
+  </section>
+  <section class="detail-section">
+    <h2>코드와 기록</h2>
+    <div class="evidence">
+      <a href="https://github.com/xixvivji/deduction-game/blob/main/game/decision.py">AI 판단 구현 ↗</a>
+      <a href="https://github.com/xixvivji/deduction-game/blob/main/reports/openai-live-v1.md">실제 모델 게임 검증 보고서 ↗</a>
+      <a href="https://github.com/xixvivji/deduction-game">GitHub 저장소 ↗</a>
+    </div>
+  </section>
+  <a class="text-link" href="../index.html#projects">← 다른 프로젝트 보기</a>
+</main>
+<footer class="site-footer">
+  <span>© 2026 Jiwon Kim</span>
+  <a href="#main">맨 위로 ↑</a>
+</footer>
+</body>
+</html>
