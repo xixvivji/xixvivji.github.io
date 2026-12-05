@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fcfcfd">
   <meta name="description" content="주문·재고·포인트는 하나의 트랜잭션으로 묶고, 검색과 알림은 이벤트로 분리한 커머스 서비스입니다.">
   <title>SKALA Shop | 김지원</title>
-  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="stylesheet" href="../style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
@@ -31,11 +31,11 @@
   <figcaption><span>SKALA Shop · 쇼핑 홈 · 테스트 상품 데이터</span><a href="../screens/SKALA-shop-api.webp">원본 보기 ↗</a></figcaption>
 </figure>
 <section class="detail-section">
-<h2>풀어야 했던 문제</h2>
+<h2>마지막 재고를 여러 사람이 동시에 주문하면</h2>
 <p>주문 처리의 일관성을 지키면서 검색과 알림의 장애가 핵심 거래에 영향을 주지 않도록 구성해야 했습니다.</p>
 </section>
 <section class="detail-section">
-<h2>선택한 구조와 이유</h2>
+<h2>어디까지 한 트랜잭션으로 처리할까</h2>
 <p>핵심 도메인은 모듈러 모놀리스로 유지하고 검색과 알림만 독립 서비스로 분리했습니다. 모듈 간에는 공개 API와 이벤트를 사용하고 데이터 소유권을 구분했습니다.</p>
 </section>
 <figure class="architecture-figure">
@@ -62,16 +62,32 @@
 <figcaption>구현 구조 요약</figcaption>
 </figure>
 <section class="detail-section">
-<h2>구현에서 지킨 기준</h2>
+<h2>중복 요청과 중복 이벤트 처리</h2>
 <p>같은 명령 키의 요청은 최초 결과를 반환하고, 내용이 다르면 충돌로 처리합니다. 재고 잠금 순서를 고정하고, 원본 변경과 Outbox 저장을 같은 트랜잭션에 넣습니다. 알림은 Inbox와 본문을 함께 저장해 중복 생성을 막습니다.</p>
 </section>
 <section class="detail-section">
-<h2>검증 결과와 범위</h2>
-<p>재고 5개에 고객 20명이 동시에 주문하는 PostgreSQL 통합 테스트를 작성했습니다. 모듈 경계 검사와 검색·알림 분리 검증 기록도 남겼습니다. 결제 과정은 테스트용 Fake PG로 검증했습니다.</p>
+<h2>주문 결과를 세 장부에서 대조했습니다</h2>
+<p>테스트용 PostgreSQL에 재고 5개를 준비한 뒤 서로 다른 고객 20명이 같은 상품을 동시에 주문하게 했습니다. 응답 수뿐 아니라 재고 이동과 포인트 차감까지 대조했습니다.</p>
+<table class="record-table">
+    <caption>2026년 8월 10일 · Testcontainers PostgreSQL 17 통합 테스트</caption>
+    <thead><tr><th scope="col">확인 항목</th><th scope="col">기대 동작</th><th scope="col">실행 결과</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">주문 응답</th><td>남은 수량까지만 결제 성공</td><td>성공 5건 · 재고 부족 409 응답 15건</td></tr>
+      <tr><th scope="row">가용 재고</th><td>마지막 주문 후 잔량 0</td><td>0개</td></tr>
+      <tr><th scope="row">거래 기록</th><td>성공한 거래에만 예약·차감 기록 생성</td><td>주문 항목 5건 · 재고 예약 5건 · 포인트 차감 5건</td></tr>
+    </tbody>
+  </table>
+<p>이 시나리오에서 실패한 주문의 포인트 차감이나 부분 재고 예약은 발견되지 않았습니다. 결제 승인은 테스트용 Fake PG로 실행했습니다.</p>
+</section>
+<section class="detail-section">
+<h2>검색 서비스가 이벤트를 처리하지 못하면</h2>
+<p>검색 색인 갱신은 주문 완료 뒤에 일어납니다. Embedded Kafka를 사용해 정상 상품 이벤트가 색인 처리까지 전달되는 경로와, 잘못된 이벤트가 재시도 후 실패 메시지 전용 토픽(DLT)으로 이동하는 경로를 각각 테스트했습니다.</p>
+<p>실패 토픽에서도 원래 메시지 키와 본문이 보존되는지 확인했습니다. 어떤 상품의 변경이 실패했는지 나중에 추적할 수 있는 기준입니다.</p>
 </section>
 <section class="detail-section">
 <h2>코드와 기록</h2>
 <div class="evidence">
+<a href="https://github.com/xixvivji/SKALA-shop-api/blob/main/tests/results/2026-08-10.md">동시 주문·Kafka 실패 경로 실행 결과 ↗</a>
 <a href="https://github.com/xixvivji/SKALA-shop-api/pull/75">주문 동시성 테스트 PR ↗</a>
 <a href="https://github.com/xixvivji/SKALA-shop-api/blob/main/docs/architecture.md">아키텍처와 설계 판단 ↗</a>
 <a href="https://github.com/xixvivji/SKALA-shop-api/blob/main/tests/README.md">테스트·실행 증적 ↗</a>
