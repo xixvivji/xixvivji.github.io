@@ -58,6 +58,7 @@ nav a:hover, .secondary:hover, .contact-links a:hover { color: var(--accent); }
 .switcher button[aria-pressed="true"] { color: white; background: var(--ink); }
 .night { --mat: #ccc5fc; --wash: #eae7ff; --edge: #aaa4e8; --tone: #493bb8; }
 .shop { --mat: #c3d2ff; --wash: #e7ecff; --edge: #9fafe1; --tone: #364f98; }
+.wecall { --mat: #a9ccde; --wash: #e5f2fc; --edge: #83afc6; --tone: #265876; }
 .alzs { --mat: #a8d8c8; --wash: #e0f3e8; --edge: #8fbdaf; --tone: #25644e; }
 .screen-link, .case-image {
   position: relative; isolation: isolate; display: grid; place-items: center; overflow: hidden; border-radius: 15px;
@@ -119,13 +120,26 @@ nav a:hover, .secondary:hover, .contact-links a:hover { color: var(--accent); }
 .row-title > span { display: block; color: var(--muted); font-size: 12px; }
 .row-title a { font-size: 20px; font-weight: 670; line-height: 1.4; letter-spacing: -.035em; }
 .row-title a span { color: var(--accent); font-size: 13px; }
-.more-projects summary { display: flex; align-items: center; justify-content: center; width: fit-content; gap: 16px; margin: 20px auto; padding: 8px 18px; border: 1px solid #c1c1ce; border-radius: 9px; color: var(--ink); cursor: pointer; font-size: 14px; font-weight: 600; list-style: none; }
-.more-projects summary:hover { background: #f1f0f7; }
-.more-projects summary::-webkit-details-marker { display: none; }
-.more-projects summary::after { content: "+"; }
-.more-projects[open] summary::after { content: "−"; }
-.open-label, .more-projects[open] .closed-label { display: none; }
-.more-projects[open] .open-label { display: inline; }
+.archive-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 18px; margin-bottom: 22px; }
+.archive-heading h2 span { color: var(--muted); font: 500 15px var(--mono); vertical-align: super; }
+.archive-heading > a, .record-links a { color: var(--accent); font-size: 13px; font-weight: 650; }
+.archive-copy { min-width: 0; }
+.project-row { align-items: start; padding-block: 20px; }
+.work-record { margin-top: 8px; }
+.work-record summary { width: fit-content; cursor: pointer; font-size: 14px; font-weight: 650; color: var(--accent); line-height: 1.6; padding: 3px 0; }
+.work-record summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.record-body { margin: 8px 0 1px; padding: 2px 0 2px 14px; border-left: 2px solid #d6d0f0; }
+.record-body p + p { margin-top: 7px; }
+.record-links { display: flex; flex-wrap: wrap; gap: 5px 16px; margin-top: 10px; }
+.record-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; text-align: left; }
+.record-table caption { text-align: left; font-weight: 650; color: var(--muted); margin-bottom: 8px; }
+.record-table thead { background: #f0eef9; }
+.record-table th, .record-table td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.record-table tbody th { font-weight: 600; }
+.decision-steps { margin: 18px 0; padding-left: 22px; }
+.decision-steps li { padding: 8px 0 8px 4px; }
+.decision-steps strong { display: block; color: var(--ink); }
+.decision-steps span { color: var(--muted); }
 .tech dl { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-block: 1px solid var(--line); }
 .tech dl > div { padding: 20px 24px; }
 .tech dl > div:first-child { padding-left: 0; }
@@ -192,8 +206,9 @@ nav a:hover, .secondary:hover, .contact-links a:hover { color: var(--accent); }
   .profile-section { grid-template-columns: 1fr; gap: 24px; padding-block: 26px; }
   .profile-copy p { max-width: 54ch; }
   .case { grid-template-columns: 1fr 1fr; gap: 20px; }
-  .project-row { grid-template-columns: 76px 1fr; gap: 3px 15px; }
-  .thumb, .tool-mark { width: 76px; height: 49px; grid-row: span 2; }
+  .project-row { grid-template-columns: 76px 1fr; align-items: center; gap: 8px 14px; }
+  .archive-copy { grid-column: 1 / -1; }
+  .thumb, .tool-mark { width: 76px; height: 49px; }
   .contact { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 540px) {
@@ -217,6 +232,7 @@ nav a:hover, .secondary:hover, .contact-links a:hover { color: var(--accent); }
   .tech dl > div { padding: 14px 12px; }
   .tech dd { font-size: 13px; }
   .architecture-figure { padding: 14px; }
+  .record-table th, .record-table td { padding: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

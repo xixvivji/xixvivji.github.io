@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fcfcfd">
   <meta name="description" content="금융생활 변화 확인 서비스의 AWS 인프라 설계·구축·배포·운영을 담당했습니다.">
   <title>ALZ’s well | 김지원</title>
-  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="stylesheet" href="../style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
@@ -31,11 +31,11 @@
   <figcaption><span>ALZ’s well · 금융생활 홈 · 시연 환경</span><a href="../screens/alzs-well.webp">원본 보기 ↗</a></figcaption>
 </figure>
 <section class="detail-section">
-<h2>풀어야 했던 문제</h2>
+<h2>업무 서버와 AI 서버의 접근 경계</h2>
 <p>업무 API와 AI 실행 환경을 분리하고, 배포에 필요한 권한과 실행 중 권한을 구분해야 했습니다.</p>
 </section>
 <section class="detail-section">
-<h2>선택한 구조와 이유</h2>
+<h2>시연 규모에서 선택한 AWS 구조</h2>
 <p>Private EC2와 RDS, SSM 관리 경로를 구성했습니다. 업무–AI 통신은 mTLS, DB는 인증서를 검증하는 TLS 연결을 사용했습니다. 시연 규모와 비용을 고려해 업무·AI 각 1대와 Single-AZ RDS를 선택했습니다.</p>
 </section>
 <figure class="architecture-figure">
@@ -59,16 +59,42 @@
 <figcaption>구현 구조 요약</figcaption>
 </figure>
 <section class="detail-section">
-<h2>구현에서 지킨 기준</h2>
+<h2>배포 권한을 열고 회수하는 절차</h2>
 <p>CloudFormation으로 환경을 정의하고 ECR 이미지 digest로 배포 대상을 고정했습니다. DB 초기화·마이그레이션·이미지 게시 권한은 작업 시에만 활성화하고 배포 후 회수했습니다. readiness 확인과 장애별 복구 절차를 문서화했습니다.</p>
 </section>
 <section class="detail-section">
-<h2>검증 결과와 범위</h2>
-<p>2026년 9월 5일 기록에서 합성 고객 300명·계좌 600개·거래 216,000건 적재와 역할별 접근 흐름을 확인했습니다. 실제 고객 성과나 부하 성능 수치가 아닙니다. 시연 배포는 2026년 9월 14일 종료했습니다.</p>
+<h2>고객·직원·관리자 계정으로 접근 권한을 확인했습니다</h2>
+<p>2026년 9월 5일, 합성 고객 300명·계좌 600개·거래 216,000건을 적재한 시연 환경에서 실제 업무 API를 호출했습니다. 로그인 성공과 함께 다른 역할의 메뉴가 차단되는지도 확인했습니다.</p>
+<table class="record-table">
+    <caption>시연 환경의 API·BFF 경유 검증</caption>
+    <thead><tr><th scope="col">계정과 요청</th><th scope="col">관찰한 응답</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">고객이 본인 거래와 금융 요약 조회</th><td>200 · AI 변화 분석은 폴백 없이 완료</td></tr>
+      <tr><th scope="row">고객이 직원·관리자 기능 조회</th><td>403 · 접근 차단</td></tr>
+      <tr><th scope="row">직원이 사건 큐 조회 후 관리자 기능 조회</th><td>사건 큐 200 · 관리자 기능 403</td></tr>
+      <tr><th scope="row">세 역할 모두 로그아웃 후 본인 조회</th><td>401 · 인증 필요</td></tr>
+    </tbody>
+  </table>
+<p>점검 뒤 CloudFormation 상태에서 DB 초기화, 앱 마이그레이션, 이미지 게시용 임시 권한이 모두 꺼졌는지 확인했습니다. 시연 배포는 2026년 9월 14일 종료했습니다.</p>
+</section>
+<section class="detail-section">
+<h2>행원의 질문에 맞는 근거 문서를 먼저 찾도록 했습니다</h2>
+<p>“고객에게 안내하려고 합니다”처럼 답변 방식을 지시하는 표현이 검색 결과에 영향을 줬습니다. 해당 서두를 검색어에서 덜어내고, 질문에 직접 답하는 조문을 우선하도록 순위를 조정했습니다. 문서의 열람 권한과 효력 시점 필터는 두 평가에 동일하게 적용했습니다.</p>
+<table class="record-table">
+    <caption>동일한 합성 답변형 질문 105건에서 기대 근거가 포함된 건수</caption>
+    <thead><tr><th scope="col">기대 근거의 위치</th><th scope="col">기존 순위</th><th scope="col">조정한 순위</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">첫 번째 검색 결과</th><td>82 / 105</td><td>90 / 105</td></tr>
+      <tr><th scope="row">상위 세 결과 안</th><td>99 / 105</td><td>105 / 105</td></tr>
+    </tbody>
+  </table>
+<p>수치는 이 합성 질문 세트에서의 검색 결과입니다. 고객·행원 포털의 실제 시연 화면과 평가 기록도 함께 공개했습니다.</p>
 </section>
 <section class="detail-section">
 <h2>코드와 기록</h2>
 <div class="evidence">
+<a href="../selected-work/#alz">고객·행원 채널 화면 보기 →</a>
+<a href="https://github.com/xixvivji/alzs-well/blob/develop/ai-service/evaluation/independent-review-intent-ranking-v1.md">질의 의도별 검색 순위 평가 ↗</a>
 <a href="https://github.com/xixvivji/alzs-well/blob/develop/docs/RELEASE_V0_1_4.md">배포 검증 기록 ↗</a>
 <a href="https://github.com/xixvivji/alzs-well/blob/develop/infra/aws-staging/foundation.yaml">AWS 인프라 코드 ↗</a>
 <a href="https://github.com/xixvivji/alzs-well/blob/develop/docs/runbooks/AWS_FAILURE_RECOVERY.md">장애·복구 런북 ↗</a>

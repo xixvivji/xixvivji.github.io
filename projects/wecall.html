@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfcfd">
+  <meta name="description" content="식품 회수 공문의 로컬 AI 조건 추출, 담당자 승인, 원문 수정 후 재검토 흐름을 설계하고 검증한 기록입니다.">
+  <title>WeCall | 김지원</title>
+  <link rel="stylesheet" href="../style.css?v=7">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="김지원 포트폴리오 홈">jiwon<span>.</span></a>
+  <nav aria-label="주요 메뉴">
+    <a href="../index.html#about">소개</a>
+    <a href="../index.html#projects">프로젝트</a>
+    <a href="../index.html#skills">기술</a>
+    <a href="../index.html#contact">연락</a>
+  </nav>
+</header>
+<main id="main" class="detail">
+  <a class="back" href="../index.html#projects">← 모든 프로젝트</a>
+  <span class="eyebrow">식품 회수 · AI 개발·인프라</span>
+  <h1>WeCall</h1>
+  <p class="detail-lead">회수 공문에서 제조번호와 소비기한을 찾아 입고·출고 기록에 대조하는 업무 서비스입니다. 원문을 고치면 이전 승인으로 판정하지 못하도록, 문서 버전과 사람의 검토를 연결했습니다.</p>
+  <p class="tags">Spring Boot · FastAPI · Ollama · PostgreSQL</p>
+  <p class="status">원티드 AI 해커톤 · 3인 팀장 · 로컬 개발 MVP</p>
+  <figure class="case-figure wecall">
+    <a href="../selected-work/assets/wecall-wide.webp"><img src="../selected-work/assets/wecall-wide.webp" width="922" height="561" alt="합성 공문의 제조번호와 소비기한을 원문 옆에서 검토하는 화면" fetchpriority="high"></a>
+    <figcaption><span>공개 체험 화면 · 합성 공문과 저장된 AI 초안</span><a href="../selected-work/assets/wecall-wide.webp">원본 보기 ↗</a></figcaption>
+  </figure>
+  <section class="detail-section">
+    <h2>공문의 어느 줄에서 나온 조건인가</h2>
+    <p>회수 대상이 제조번호 A01 또는 A02이고 소비기한이 정해져 있다면, 필드 하나가 빠져도 대상 재고가 달라집니다. 텍스트 PDF 원본과 수정 이력을 저장하고, 검토자가 추출된 값 옆에서 근거가 된 원문을 확인하도록 구성했습니다.</p>
+    <ol class="decision-steps">
+      <li><strong>조건 추출</strong><span>FastAPI가 로컬 Ollama 모델을 호출해 제조번호·소비기한과 근거를 초안으로 반환합니다. 연도가 빠지거나 지원하지 않는 제외 조건은 수동 검토로 보냅니다.</span></li>
+      <li><strong>사람의 승인</strong><span>검토자가 원문과 조건을 대조합니다. Spring 업무 서버는 별도 승인을 받은 조건을 회수 대상 판정에 사용합니다.</span></li>
+      <li><strong>판정 이력</strong><span>판정 당시 공문 버전과 수량을 보관합니다. 나중에 원문이 수정돼도 이전에 어떤 기준으로 판정했는지 확인할 수 있습니다.</span></li>
+    </ol>
+  </section>
+  <section class="detail-section">
+    <h2>승인한 뒤 공문이 바뀌는 상황을 검증했습니다</h2>
+    <p>합성 공문을 한 사건 안에서 두 차례 수정하고, API의 응답과 브라우저에서 담당자가 할 수 있는 작업을 대조했습니다.</p>
+  <table class="record-table">
+    <caption>2026년 9월 18일 · 합성 원문 변경 시나리오</caption>
+    <thead><tr><th scope="col">상황</th><th scope="col">확인한 동작</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">승인·판정 후 원문을 v2로 수정</th><td>재검토 대기함에 표시되고 새 판정과 종료가 차단됨</td></tr>
+      <tr><th scope="row">담당자가 영향 없음 사유를 확인</th><td>새 판정이 가능해지고 이전 판정 수량은 보존됨</td></tr>
+      <tr><th scope="row">원문을 v3로 다시 수정</th><td>재검토가 다시 필요해지고 오래된 초안은 철회 가능</td></tr>
+    </tbody>
+  </table>
+  </section>
+  <section class="detail-section">
+    <h2>로컬 모델로 확인한 범위</h2>
+    <p>9월 16일 개발 평가에서는 Spring → FastAPI → Ollama를 연결했습니다. 합성 입력 9건에서 추출 또는 수동 검토 결과가 기대와 일치했습니다. 이 입력들은 프롬프트를 다듬는 데도 사용했고, 실제 회사 문서의 추출 정확도는 아직 측정하지 않았습니다.</p>
+    <p>9월 18일 재검토 변경에서는 백엔드 테스트 129건과 프론트 테스트 28건을 통과했습니다. 두 검증의 환경과 결과는 아래에 따로 기록했습니다.</p>
+  </section>
+  <section class="detail-section">
+    <h2>코드와 기록</h2>
+    <div class="evidence">
+      <a href="https://github.com/xixvivji/WeCall/commit/05a4fc85e91d5da2f527514de686b392dc56bdf4">원본 PDF와 수정 이력 구현 ↗</a>
+      <a href="https://github.com/xixvivji/WeCall/blob/develop/docs/validation/source-revalidation-2026-09-18.md">수정·재검토 시나리오 결과 ↗</a>
+      <a href="https://github.com/xixvivji/WeCall/blob/develop/docs/validation/local-ai-2026-09-16.md">로컬 모델 검증 환경과 9개 사례 ↗</a>
+      <a href="https://github.com/xixvivji/WeCall">팀 프로젝트 저장소 ↗</a>
+    </div>
+  </section>
+  <a class="text-link" href="../index.html#projects">← 다른 프로젝트 보기</a>
+</main>
+<footer class="site-footer">
+  <span>© 2026 Jiwon Kim</span>
+  <a href="#main">맨 위로 ↑</a>
+</footer>
+</body>
+</html>
