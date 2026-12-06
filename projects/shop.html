@@ -20,12 +20,12 @@
   </nav>
 </header>
 <main id="main" class="detail">
-<a class="back" href="../index.html#projects">← 모든 프로젝트</a>
-<span class="eyebrow">BACKEND · EVENT-DRIVEN</span>
+<a class="back" href="../index.html#projects">← 대표 프로젝트 목록</a>
+<span class="eyebrow">커머스 백엔드</span>
 <h1>SKALA Shop</h1>
-<p class="detail-lead">주문·재고·포인트는 하나의 트랜잭션으로 묶고, 검색과 알림은 이벤트로 분리한 커머스 서비스입니다.</p>
+<p class="detail-lead">여러 고객이 마지막 상품을 동시에 주문해도 재고와 포인트가 맞도록 주문 처리를 구현했습니다. 주문 응답을 재고 예약·포인트 차감 기록과 대조하는 통합 테스트도 작성했습니다.</p>
 <p class="tags">Java 21 / Spring Boot / PostgreSQL / Kafka</p>
-<p class="status">공개 저장소 · Fake PG 결제</p>
+<p class="status">주문 API · 동시성 통합 테스트</p>
 <figure class="case-figure shop">
   <a href="../screens/SKALA-shop-api.webp" aria-label="SKALA Shop 서비스 화면 원본 보기"><img src="../screens/SKALA-shop-api.webp" width="1440" height="900" alt="SKALA Market의 상품 탐색과 시즌 컬렉션을 보여 주는 쇼핑 홈" fetchpriority="high"></a>
   <figcaption><span>SKALA Shop · 쇼핑 홈 · 테스트 상품 데이터</span><a href="../screens/SKALA-shop-api.webp">원본 보기 ↗</a></figcaption>
@@ -49,17 +49,14 @@
 <i>↔</i>
 <b>포인트</b>
 </div>
-<div class="flow">↓ &nbsp; OUTBOX → KAFKA</div>
+<p class="flow">변경 사항과 발행할 이벤트를 함께 저장한 뒤 Kafka로 전달합니다.</p>
 <div class="nodes">
-<b>검색<span>Elasticsearch</span>
-</b>
-<b>알림<span>Independent DB</span>
-</b>
-</div>
-<small>핵심 거래와 후속 처리를 분리한 구조</small>
+<b>상품 변경<span>검색 서비스가 Elasticsearch 색인 갱신</span></b>
+<b>주문 접수·재입고 알림<span>알림 서비스가 전용 DB에 저장</span></b>
 </div>
 </div>
-<figcaption>구현 구조 요약</figcaption>
+</div>
+<figcaption>주문 트랜잭션과 이벤트별 후속 처리</figcaption>
 </figure>
 <section class="detail-section">
 <h2>중복 요청과 중복 이벤트 처리</h2>
@@ -72,30 +69,29 @@
     <caption>2026년 8월 10일 · Testcontainers PostgreSQL 17 통합 테스트</caption>
     <thead><tr><th scope="col">확인 항목</th><th scope="col">기대 동작</th><th scope="col">실행 결과</th></tr></thead>
     <tbody>
-      <tr><th scope="row">주문 응답</th><td>남은 수량까지만 결제 성공</td><td>성공 5건 · 재고 부족 409 응답 15건</td></tr>
+      <tr><th scope="row">주문 응답</th><td>가용 재고 범위에서만 주문 생성</td><td>201 주문 생성 5건 · 409 재고 부족 15건</td></tr>
       <tr><th scope="row">가용 재고</th><td>마지막 주문 후 잔량 0</td><td>0개</td></tr>
       <tr><th scope="row">거래 기록</th><td>성공한 거래에만 예약·차감 기록 생성</td><td>주문 항목 5건 · 재고 예약 5건 · 포인트 차감 5건</td></tr>
     </tbody>
   </table>
-<p>이 시나리오에서 실패한 주문의 포인트 차감이나 부분 재고 예약은 발견되지 않았습니다. 결제 승인은 테스트용 Fake PG로 실행했습니다.</p>
+<p>주문 생성 응답 5건과 세 장부의 기록 수가 일치했습니다. 재고 부족으로 거절된 15건에서는 추가 예약이나 포인트 차감이 발생하지 않았습니다.</p>
 </section>
 <section class="detail-section">
 <h2>검색 서비스가 이벤트를 처리하지 못하면</h2>
-<p>검색 색인 갱신은 주문 완료 뒤에 일어납니다. Embedded Kafka를 사용해 정상 상품 이벤트가 색인 처리까지 전달되는 경로와, 잘못된 이벤트가 재시도 후 실패 메시지 전용 토픽(DLT)으로 이동하는 경로를 각각 테스트했습니다.</p>
+<p>상품이 변경되면 검색 서비스가 해당 이벤트를 받아 Elasticsearch 색인을 갱신합니다. Embedded Kafka를 사용해 정상 상품 이벤트가 색인 처리까지 전달되는 경로와, 잘못된 이벤트가 재시도 후 실패 메시지 전용 토픽(DLT)으로 이동하는 경로를 각각 테스트했습니다.</p>
 <p>실패 토픽에서도 원래 메시지 키와 본문이 보존되는지 확인했습니다. 어떤 상품의 변경이 실패했는지 나중에 추적할 수 있는 기준입니다.</p>
 </section>
 <section class="detail-section">
 <h2>코드와 기록</h2>
 <div class="evidence">
 <a href="https://github.com/xixvivji/SKALA-shop-api/blob/main/tests/results/2026-08-10.md">동시 주문·Kafka 실패 경로 실행 결과 ↗</a>
-<a href="https://github.com/xixvivji/SKALA-shop-api/pull/75">주문 동시성 테스트 PR ↗</a>
+<a href="https://github.com/xixvivji/SKALA-shop-api/blob/ba14760b6b37d14dee87c29a6ca4037f5c24ef99/src/test/java/com/skala/shopping/ShoppingJourneyIntegrationTests.java#L1313">동시 주문 20건의 응답·장부 대조 코드 ↗</a>
 <a href="https://github.com/xixvivji/SKALA-shop-api/blob/main/docs/architecture.md">아키텍처와 설계 판단 ↗</a>
 <a href="https://github.com/xixvivji/SKALA-shop-api/blob/main/tests/README.md">테스트·실행 증적 ↗</a>
 <a href="https://github.com/xixvivji/SKALA-shop-api">GitHub 저장소 ↗</a>
 </div>
-<p class="note">저장소 문서에 명시된 구현·검증 범위를 바탕으로 정리했습니다.</p>
 </section>
-<a class="text-link" href="../index.html#projects">다른 프로젝트 보기 ←</a>
+<a class="text-link" href="../index.html#archive">다른 프로젝트 11개 보기 →</a>
 </main>
 <footer class="site-footer">
   <span>© 2026 Jiwon Kim</span>

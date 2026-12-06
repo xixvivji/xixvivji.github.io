@@ -79,7 +79,7 @@ header.bar { border-bottom: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .routing { margin-top: 15px; padding: 13px 15px 16px; border: 1px solid var(--line); border-radius: 9px; }
-.routing h4 { margin: 0 0 9px; font-size: 13px; font-weight: 700; }
+.routing h3 { margin: 0 0 9px; font-size: 13px; font-weight: 700; }
 .gateway { width: fit-content; margin: 0 auto; padding: 3px 18px; border: 1px solid #beb9d5; border-radius: 5px; background: #f4f2f9; color: #443979; font-size: 14px; font-weight: 700; }
 .routing ul { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; list-style: none; margin: 0; padding: 12px 0 0; }
 .routing ul::before { content: ""; position: absolute; left: 50%; top: 0; height: 7px; border-left: 1px solid #aaa9b9; }
