@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfcfd">
+  <meta name="description" content="보호견을 추천받은 뒤 보호소와 화상 상담을 예약하는 입양 서비스입니다. 상담 연결이 끊기는 경로를 추적하고, 입양 설문에 맞는 보호견을 고르는 추천 로직을 구현했습니다.">
+  <title>MUNG! | 김지원</title>
+  <link rel="stylesheet" href="../style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="김지원 포트폴리오 홈">jiwon<span>.</span></a>
+  <nav aria-label="주요 메뉴">
+    <a href="../index.html#about">소개</a>
+    <a href="../index.html#projects">프로젝트</a>
+    <a href="../index.html#skills">기술</a>
+    <a href="../index.html#contact">연락</a>
+  </nav>
+</header>
+<main id="main" class="detail">
+  <a class="back" href="../index.html#work-mung">← 다른 프로젝트 목록</a>
+  <span class="eyebrow">입양 서비스 · 추천·인프라</span>
+  <h1>MUNG!</h1>
+  <p class="detail-lead">보호견을 추천받은 뒤 보호소와 화상 상담을 예약하는 입양 서비스입니다. 상담 연결이 끊기는 경로를 추적하고, 입양 설문에 맞는 보호견을 고르는 추천 로직을 구현했습니다.</p>
+  <p class="tags">Spring Boot / Redis / Nginx / OpenVidu / Jenkins</p>
+  <p class="status">SSAFY 팀 프로젝트 · 인프라·배포 및 입양 추천</p>
+  <figure class="case-figure archive-figure">
+    <a href="../screens/mung-shall.webp" aria-label="보호견 입양 서비스 홈 원본 보기"><img src="../screens/mung-shall.webp" width="1440" height="900" alt="보호견 입양 서비스 홈" fetchpriority="high"></a>
+    <figcaption><span>팀 서비스의 입양 홈</span><a href="../screens/mung-shall.webp">원본 보기 ↗</a></figcaption>
+  </figure>
+  <section class="detail-section">
+    <h2>상담용 서버가 따로 필요했던 이유</h2>
+    <p>일반 웹 요청은 처리되는데 배포 환경에서 화상 상담 세션에 들어가지 못하는 일이 반복됐습니다. 제공받은 서버의 네트워크 설정을 바꾸기 어려워 미디어 서버를 별도 EC2에 두고 요청 경로를 나눴습니다.</p>
+    <table class="record-table">
+      <caption>배포 환경에서 나눈 요청 경로</caption>
+      <thead><tr><th scope="col">요청</th><th scope="col">처리 위치</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">입양 웹·업무 API</th><td>Nginx가 기존 서비스로 전달</td></tr>
+        <tr><th scope="row">화상 상담</th><td>상담 요청을 별도 EC2의 OpenVidu로 연결</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="detail-section">
+    <h2>설문 한 건으로 보호견 후보를 고르는 방법</h2>
+    <p>설문 응답과 보호견의 성격 설명을 벡터로 바꿔 코사인 유사도를 계산했습니다. 보호견 설명은 공백을 정리한 뒤 Redis에서 임베딩을 찾아 재사용하고, 설명이 비어 있는 후보는 건너뜁니다.</p>
+    <p>후보를 순회하면서 필요한 수만큼만 우선순위 큐에 남깁니다. 마지막에 남은 후보를 유사도순으로 정렬해 반환하며, 요청 수가 0 이하이면 기본 12마리를 고릅니다.</p>
+  </section>
+  <section class="detail-section">
+    <h2>세션 입장과 배포 결과 확인</h2>
+    <p>배포 환경에서 상담 세션을 만들고 입장하는 흐름을 확인했습니다. Jenkins가 서비스별 이미지를 빌드하고 배포한 뒤 팀 메신저에 성공·실패를 알려, 팀원이 새 버전으로 상담을 테스트할 시점을 알 수 있게 했습니다.</p>
+  </section>
+  <section class="detail-section">
+    <h2>코드와 기록</h2>
+    <div class="evidence">
+      <a href="../selected-work/#mung">서버 구성과 배포 경로 ↗</a>
+      <a href="https://github.com/xixvivji/mung-shall/blob/dae1c67c60346e5ecfe7252b3596df0294b312a4/backend/src/main/java/com/example/backend/service/recommendation/matching/MatchingService.java">매칭 구현 ↗</a>
+      <a href="https://github.com/xixvivji/mung-shall/commit/bfea65d9d5c951c3bf1478681cc585ba23ccc860">화상 연결 수정 ↗</a>
+      <a href="https://github.com/ghost-98/MungShall/blob/develop/frontend/nginx/default.conf">Nginx 요청 분기 ↗</a>
+      <a href="https://github.com/ghost-98/MungShall/blob/develop/Jenkinsfile">Jenkins 배포 단계 ↗</a>
+      <a href="https://github.com/xixvivji/mung-shall">GitHub 저장소 ↗</a>
+    </div>
+  </section>
+  <a class="text-link" href="../index.html#work-mung">← 다른 프로젝트 목록</a>
+</main>
+<footer class="site-footer">
+  <span>© 2026 Jiwon Kim</span>
+  <a href="#main">맨 위로 ↑</a>
+</footer>
+</body>
+</html>
