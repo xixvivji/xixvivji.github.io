@@ -58,7 +58,7 @@
 
   <section class="profile-section" id="about" aria-labelledby="about-heading">
     <div class="profile-copy">
-      <img class="portrait" src="profile.jpg.png" alt="김지원 프로필 사진" width="65" height="78" loading="lazy">
+      <img class="portrait" src="profile.jpg.png" alt="김지원 프로필 사진" width="128" height="128" loading="lazy">
       <div><h2 id="about-heading">문제를 푸는 방식</h2>
       <p>기능이 예상과 다르게 동작하면 주문 기록, AI가 인용한 근거, 서버 로그를 따라가며 원인을 찾습니다. 해결 과정은 코드와 테스트로 남깁니다.</p></div>
     </div>
@@ -72,15 +72,15 @@
   </section>
 
   <section id="projects" class="section">
-    <div class="section-title"><h2>대표 프로젝트</h2></div>
+    <div class="archive-heading"><h2>대표 프로젝트</h2><a href="#archive">다른 프로젝트 11개 보기 ↓</a></div>
     <div class="case-grid">
       <article class="case shop">
         <a class="case-image" href="projects/shop.html" aria-label="SKALA Shop 구현과 검증 기록"><img src="screens/SKALA-shop-api.webp" width="1440" height="900" alt="시즌 상품과 카테고리를 탐색하는 SKALA Shop 쇼핑 홈" loading="lazy"></a>
         <div class="case-body">
           <p class="category">커머스 백엔드</p>
           <h3><a href="projects/shop.html">SKALA Shop <span aria-hidden="true">↗</span></a></h3>
-          <p>주문이 겹쳐도 같은 재고가 두 번 팔리지 않게 주문·재고·포인트를 한 트랜잭션에 묶었습니다. 검색 색인과 알림 갱신은 Kafka 이벤트로 분리해 주문 처리 뒤에 실행합니다.</p>
-          <p class="result">재고 5개에 주문 20건 · 성공 5건, 재고 부족 15건</p>
+          <p>주문이 겹쳐도 같은 재고가 두 번 팔리지 않게 주문·재고·포인트를 한 트랜잭션에 묶었습니다. 상품 정보가 바뀌면 검색 색인을 갱신하고, 주문이 접수되거나 상품이 재입고되면 별도 서비스에서 알림을 처리합니다.</p>
+          <p class="result">동시 주문 20건 · 주문 생성 5건, 재고 부족 15건</p>
           <p class="stack">Java · Spring Boot · PostgreSQL · Kafka</p>
         </div>
       </article>
@@ -90,7 +90,7 @@
           <p class="category">금융 서비스 · 백엔드·AWS 인프라</p>
           <h3><a href="projects/alzs.html">ALZ’s well <span aria-hidden="true">↗</span></a></h3>
           <p>고객과 행원이 서로 다른 정보를 보는 금융 서비스입니다. 업무 서버와 AI 서버를 사설망에 나눠 배치하고, 고객·직원·관리자 계정으로 각 경로의 접근 권한을 점검했습니다.</p>
-          <p class="result">합성 거래 216,000건 적재 · 고객의 직원 메뉴 접근 403 확인</p>
+          <p class="result">합성 거래 216,000건으로 시연 · 고객 계정의 직원 API 요청 차단</p>
           <p class="stack">AWS · CloudFormation · Spring Boot · PostgreSQL</p>
         </div>
       </article>
